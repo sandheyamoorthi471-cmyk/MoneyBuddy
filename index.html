@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoneyBuddy - Student Budget Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">💰 MoneyBuddy</div>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#transactions">Transactions</a>
+      <a href="#budget">Budget</a>
+      <a href="#goals">Goals</a>
+    </nav>
+    <button id="themeBtn" class="icon-btn" title="Toggle theme">🌙</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SMART STUDENT FINANCE</p>
+        <h1>Take control of your money.</h1>
+        <p>Track expenses, manage your budget, and build better saving habits with MoneyBuddy.</p>
+        <a class="primary-btn" href="#transactions">Add an Expense</a>
+      </div>
+      <div class="hero-card">
+        <span>Available Balance</span>
+        <strong id="heroBalance">₹0</strong>
+        <small id="heroMessage">Start adding your transactions.</small>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">OVERVIEW</p>
+          <h2>Financial Dashboard</h2>
+        </div>
+        <select id="monthFilter">
+          <option value="all">All transactions</option>
+          <option value="thisMonth">This month</option>
+        </select>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span>💵 Total Income</span>
+          <strong id="incomeTotal">₹0</strong>
+        </article>
+        <article class="stat-card">
+          <span>💸 Total Expenses</span>
+          <strong id="expenseTotal">₹0</strong>
+        </article>
+        <article class="stat-card">
+          <span>💰 Balance</span>
+          <strong id="balanceTotal">₹0</strong>
+        </article>
+        <article class="stat-card">
+          <span>🎯 Savings Rate</span>
+          <strong id="savingRate">0%</strong>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="panel">
+          <div class="panel-title">
+            <h3>Monthly Spending</h3>
+            <span id="budgetStatus">Budget not set</span>
+          </div>
+          <div class="progress-track">
+            <div id="budgetProgress" class="progress-bar"></div>
+          </div>
+          <div class="progress-info">
+            <span id="spentText">₹0 spent</span>
+            <span id="budgetText">₹0 budget</span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h3>Spending by Category</h3>
+          <div id="categorySummary" class="category-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="transactions" class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MONEY MOVEMENT</p>
+          <h2>Transactions</h2>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <form id="transactionForm" class="panel form-card">
+          <h3>Add Transaction</h3>
+          <label>Type
+            <select id="type" required>
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </label>
+          <label>Amount (₹)
+            <input id="amount" type="number" min="1" step="0.01" placeholder="500" required>
+          </label>
+          <label>Category
+            <select id="category" required>
+              <option>Food</option>
+              <option>Travel</option>
+              <option>Education</option>
+              <option>Shopping</option>
+              <option>Entertainment</option>
+              <option>Bills</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Description
+            <input id="description" type="text" maxlength="80" placeholder="Lunch at college">
+          </label>
+          <label>Date
+            <input id="date" type="date" required>
+          </label>
+          <button class="primary-btn" type="submit">Add Transaction</button>
+        </form>
+
+        <div class="panel">
+          <div class="table-head">
+            <h3>Recent Transactions</h3>
+            <button id="clearBtn" class="danger-btn">Clear All</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="transactionTable"></tbody>
+            </table>
+          </div>
+          <p id="emptyState" class="empty">No transactions yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="budget" class="section">
+      <div class="content-grid">
+        <form id="budgetForm" class="panel form-card">
+          <p class="eyebrow">MONTHLY PLAN</p>
+          <h2>Set Your Budget</h2>
+          <label>Monthly budget (₹)
+            <input id="budgetAmount" type="number" min="0" step="100" placeholder="5000" required>
+          </label>
+          <button class="primary-btn" type="submit">Save Budget</button>
+        </form>
+
+        <div class="panel budget-tip">
+          <h3>💡 Money Tip</h3>
+          <p>Try the 50/30/20 approach: use around 50% for needs, 30% for wants, and 20% for savings when it fits your situation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals" class="section">
+      <div class="content-grid">
+        <form id="goalForm" class="panel form-card">
+          <p class="eyebrow">SAVINGS</p>
+          <h2>Create a Savings Goal</h2>
+          <label>Goal name
+            <input id="goalName" maxlength="50" placeholder="New laptop" required>
+          </label>
+          <label>Target amount (₹)
+            <input id="goalTarget" type="number" min="1" required>
+          </label>
+          <button class="primary-btn" type="submit">Create Goal</button>
+        </form>
+
+        <div class="panel">
+          <h3>Your Goals</h3>
+          <div id="goalsList" class="goals-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>MoneyBuddy © 2026 · Student Budget Planner</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
